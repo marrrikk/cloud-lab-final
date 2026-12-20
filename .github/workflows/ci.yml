@@ -1,0 +1,21 @@
+name: CI Build & Compose Check
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  validate-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate Compose config
+        run: |
+          cp .env.example .env
+          docker compose config -q
+
+      - name: Build application image
+        run: docker build -t festival-api:ci ./app
